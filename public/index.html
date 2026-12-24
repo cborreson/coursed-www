@@ -106,8 +106,10 @@
   .founding .lead{margin:0 auto 20px}
   .founding .spots{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 20px}
   .founding .spots b{color:var(--gold)}
-  .founding .bar{max-width:360px;height:8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);margin:0 auto 22px;overflow:hidden}
-  .founding .bar > i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+  .founding .seats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:420px;margin:0 auto 24px}
+  .founding .seats[hidden]{display:none}
+  .founding .seats svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round}
+  .founding .seats svg.taken{fill:var(--gold)}
   .founding ul{list-style:none;padding:0;margin:0 auto 24px;max-width:600px;display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;text-align:left}
   .founding li{display:flex;gap:9px;color:var(--muted);font-size:14.5px}.founding li .ic{color:var(--gold);flex:none;margin-top:2px}.founding li .ic svg{width:18px;height:18px;display:block}
   .founding .fineprint{color:var(--faint);font-size:12px;margin-top:16px;line-height:1.55;max-width:64ch;margin-left:auto;margin-right:auto}
@@ -278,6 +280,8 @@
   footer .mark svg{width:24px;height:24px}
   footer a:hover{color:var(--gold)}
 
+  @media(max-width:1000px){.navlinks a:not(.btn){display:none}}
+  @media(max-width:380px){nav .wrap{padding:0 16px;gap:12px}nav .btn-sm{padding:10px 12px}}
   @media(max-width:900px){
     .grid4{grid-template-columns:1fr}
     .ladder{grid-template-columns:repeat(3,1fr)}
@@ -291,7 +295,6 @@
   }
   @media(max-width:620px){
     body{font-size:16px}
-    .navlinks{display:none}
     section{padding:66px 0}
     .ladder{grid-template-columns:repeat(2,1fr)}
     .cards{grid-template-columns:1fr}
@@ -350,7 +353,7 @@
     <div class="board-top">
       <a class="mark" href="#" style="font-size:16px;pointer-events:none"><svg viewBox="0 0 168 160" aria-hidden="true"><path d="M116.7 92.35A50 50 0 1 1 116.7 67.65" fill="none" stroke="#F0B429" stroke-width="13" stroke-linecap="round"/><polygon points="109,64.5 110.9,69.39 116.13,69.68 112.07,73 113.41,78.07 109,75.22 104.59,78.07 105.93,73 101.87,69.68 107.1,69.39" fill="#F0B429"/><polygon points="126,78 128.53,84.52 135.51,84.91 130.09,89.33 131.88,96.09 126,92.3 120.12,96.09 121.91,89.33 116.49,84.91 123.47,84.52" fill="#F0B429"/><polygon points="147,94 150.29,102.48 159.36,102.98 152.32,108.73 154.64,117.52 147,112.59 139.36,117.52 141.68,108.73 134.64,102.98 143.71,102.48" fill="#F0B429"/></svg></a>
       <span class="loc">WYE HILL</span>
-      <span class="sub">Dinner · Coursed scoreboard</span>
+      <span class="sub">Dinner · simulated service</span>
       <span class="live-dot"><i></i>Live</span>
     </div>
     <div class="cards" id="democards"></div>
@@ -543,7 +546,7 @@
         <div><div class="n" id="r-week">$10,000</div><div class="l">per week</div></div>
         <div><div class="n" id="r-month">$43,333</div><div class="l">per month</div></div>
       </div>
-      <div class="roi-mult" id="r-mult">Even after Coursed Pro ($1,788 / yr), you keep <b>$518,212</b>.</div>
+      <div class="roi-mult" id="r-mult">Even after Coursed Pro ($2,388 / yr), you keep <b>$517,612</b>.</div>
     </div>
   </div>
   <p class="ladder-note" style="margin-top:26px">Illustrative — your uplift depends on how consistently the ladder gets run. Coursed shows you the gap, shift by shift.</p>
@@ -615,7 +618,7 @@
     <h2>Founding 25: our first 25 restaurants.</h2>
     <p class="lead">We're onboarding a first cohort of 25 restaurants by hand. Founding members get the full 30-day assisted pilot and lock a founding price for 12 months.</p>
     <div class="spots" id="founding-spots" hidden><b id="founding-remaining">–</b> of <span id="founding-total">25</span> founding spots remaining</div>
-    <div class="bar" id="founding-bar" hidden><i id="founding-fill"></i></div>
+    <div class="seats" id="founding-seats" hidden aria-hidden="true"></div>
     <ul>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg></span> 30-day assisted pilot — no card before setup</li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg></span> Live board, Pace, and reporting included</li>
@@ -687,21 +690,60 @@
 
 <script>
   var STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.8.6-5.1 4.5 1.5 6.6L12 17.6 5 20l1.5-6.6L1.4 9.3l6.8-.6z"/></svg>';
-  // demo board cards
-  var demo=[
-    {no:'T61',name:'Jessi',score:6,g:7,per:'65.77',perfect:true},
-    {no:'T23',name:'Ashley',score:4,g:8,per:'56.04'},
-    {no:'T92',name:'Katherine',score:5,g:2,per:'77.64'},
-    {no:'T14',name:'Marcus',score:3,g:4,per:'48.18'}
-  ];
-  document.getElementById('democards').innerHTML=demo.map(function(t){
-    var stars='';for(var i=0;i<6;i++){stars+='<span class="s'+(i<t.score?' on':'')+'">'+STAR+'</span>';}
-    return '<div class="tcard'+(t.perfect?' perfect':'')+'">'+
-      '<div class="thead"><span class="tno num">'+t.no+' <small>'+t.name+'</small></span><span class="score num">'+t.score+'/6</span></div>'+
-      '<div class="stars">'+stars+'</div>'+
-      '<div class="per num"><b>$'+t.per+'</b> / guest · '+t.g+' guests</div>'+
-    '</div>';
-  }).join('');
+  // Simulated service boards (hero + demo). Only the table that changed is updated, so the CSS star fade plays.
+  // The timer stops when the visitor prefers reduced motion; ticks are skipped off screen and in hidden tabs.
+  function board(wrap,t,delay){
+    if(!wrap) return;
+    var names=['Ava','Diego','Priya','Sam','Jess','Marco','Lena','Cole','Nina','Ty','Rae','Omar','Kira','Beau'];
+    wrap.innerHTML=t.map(function(){
+      var stars='';for(var i=0;i<6;i++){stars+='<span class="s">'+STAR+'</span>';}
+      return '<div class="tcard"><div class="thead"><span class="tno num"><span></span> <small></small></span><span class="score num"></span></div>'+
+        '<div class="stars">'+stars+'</div><div class="per num"><b></b> / guest · <span></span> guests</div></div>';
+    }).join('');
+    function paint(i){
+      var x=t[i],c=wrap.children[i],q=function(k){return c.querySelector(k);};
+      q('.tno span').textContent=x.no; q('.tno small').textContent=x.name;
+      q('.score').textContent=x.score+'/6';
+      q('.per b').textContent='$'+x.per.toFixed(2); q('.per span').textContent=x.g;
+      c.classList.toggle('perfect',x.score>=6);
+      Array.prototype.forEach.call(c.querySelectorAll('.s'),function(s,n){s.classList.toggle('on',n<x.score);});
+    }
+    t.forEach(function(_,i){paint(i);});
+    var idx=1,timer=null,seen=!('IntersectionObserver' in window);
+    function tick(){
+      if(!seen||document.hidden) return;
+      var below=t.filter(function(x){return x.score<6;}),x;
+      if(below.length){
+        x=below[idx%below.length];
+        x.score++;
+        x.per=Math.round((x.per + 5 + x.score*1.4)*100)/100;
+      } else {
+        x=t[idx%t.length];
+        x.no='T'+(10+(idx*7)%89);
+        x.name=names[(idx*3)%names.length];
+        x.score=1; x.g=2+idx%6; x.per=Math.round((16+idx%11)*100)/100;
+      }
+      idx++;
+      paint(t.indexOf(x));
+    }
+    if(!seen) new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;}).observe(wrap);
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync(){clearInterval(timer);timer=still.matches?null:setInterval(tick,delay);}
+    if(still.addEventListener) still.addEventListener('change',sync);
+    sync();
+  }
+  board(document.getElementById('democards'),[
+    {no:'T61',name:'Jessi',score:6,g:7,per:65.77},
+    {no:'T23',name:'Ashley',score:4,g:8,per:56.04},
+    {no:'T92',name:'Katherine',score:5,g:2,per:77.64},
+    {no:'T14',name:'Marcus',score:3,g:4,per:48.18}
+  ],2300);
+  board(document.getElementById('demo-cards'),[
+    {no:'T31',name:'Ava',score:2,g:4,per:34.00},
+    {no:'T48',name:'Diego',score:4,g:2,per:58.00},
+    {no:'T12',name:'Priya',score:5,g:6,per:63.00},
+    {no:'T77',name:'Sam',score:1,g:3,per:19.00}
+  ],1900);
 
   // ladder rungs
   var rungs=[
@@ -729,10 +771,14 @@
     fetch(API_BASE+'/api/founding').then(function(r){return r.json();}).then(function(d){
       if(!d||d.open===false){ if(hid)hid.value=''; return; }
       var total=d.total||25, rem=(typeof d.remaining==='number')?d.remaining:total;
-      var elS=document.getElementById('founding-spots'),elR=document.getElementById('founding-remaining'),elT=document.getElementById('founding-total'),elB=document.getElementById('founding-bar'),elF=document.getElementById('founding-fill');
+      var elS=document.getElementById('founding-spots'),elR=document.getElementById('founding-remaining'),elT=document.getElementById('founding-total'),elB=document.getElementById('founding-seats');
       if(elR)elR.textContent=rem; if(elT)elT.textContent=total;
-      if(elS)elS.hidden=false; if(elB)elB.hidden=false;
-      if(elF)elF.style.width=Math.max(0,Math.min(100,Math.round((total-rem)/total*100)))+'%';
+      if(elS)elS.hidden=false;
+// one star per spot: outline = open, filled = taken
+      if(elB&&total<=60){
+        var seats='';for(var i=0;i<total;i++){seats+=STAR.replace('<svg ','<svg '+(i<total-rem?'class="taken" ':'')).replace(' fill="currentColor"','');}
+        elB.innerHTML=seats; elB.hidden=false;
+      }
       if(hid)hid.value='yes';
     }).catch(function(){});
   })();
@@ -761,47 +807,9 @@
     return false;
   }
 
-  // animated demo board
-  (function(){
-    var wrap=document.getElementById('demo-cards'); if(!wrap) return;
-    var names=['Ava','Diego','Priya','Sam','Jess','Marco','Lena','Cole','Nina','Ty','Rae','Omar','Kira','Beau'];
-    var t=[
-      {no:'T31',name:'Ava',score:2,g:4,per:34.00},
-      {no:'T48',name:'Diego',score:4,g:2,per:58.00},
-      {no:'T12',name:'Priya',score:5,g:6,per:63.00},
-      {no:'T77',name:'Sam',score:1,g:3,per:19.00}
-    ];
-    function render(){
-      wrap.innerHTML=t.map(function(x){
-        var stars='';for(var i=0;i<6;i++){stars+='<span class="s'+(i<x.score?' on':'')+'">'+STAR+'</span>';}
-        return '<div class="tcard'+(x.score>=6?' perfect':'')+'">'+
-          '<div class="thead"><span class="tno num">'+x.no+' <small>'+x.name+'</small></span><span class="score num">'+x.score+'/6</span></div>'+
-          '<div class="stars">'+stars+'</div>'+
-          '<div class="per num"><b>$'+x.per.toFixed(2)+'</b> / guest · '+x.g+' guests</div>'+
-        '</div>';
-      }).join('');
-    }
-    render();
-    var idx=1;
-    setInterval(function(){
-      var below=t.filter(function(x){return x.score<6;});
-      if(below.length){
-        var x=below[idx%below.length];
-        x.score++;
-        x.per=Math.round((x.per + 5 + x.score*1.4)*100)/100;
-      } else {
-        var x=t[idx%t.length];
-        x.no='T'+(10+(idx*7)%89);
-        x.name=names[(idx*3)%names.length];
-        x.score=1; x.g=2+idx%6; x.per=Math.round((16+idx%11)*100)/100;
-      }
-      idx++;
-      render();
-    }, 1900);
-  })();
-
   // ROI calculator
   (function(){
+    var PRO_YEAR=199*12; // Coursed Pro starting price, $/location/month. Keep in step with #pricing.
     var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
     var el=function(id){return document.getElementById(id);};
     function calc(){
@@ -818,7 +826,7 @@
       if(gap<=0){
         el('r-mult').innerHTML='Set the ideal check above your current average to see the upside.';
       } else {
-        el('r-mult').innerHTML='Even after Coursed Pro ($1,788 / yr), you keep <b>'+money(year-1788)+'</b>.';
+        el('r-mult').innerHTML='Even after Coursed Pro ('+money(PRO_YEAR)+' / yr), you keep <b>'+money(year-PRO_YEAR)+'</b>.';
       }
     }
     ['s-cur','s-gpw','s-ideal'].forEach(function(id){ el(id).addEventListener('input', calc); });
